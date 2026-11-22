@@ -95,6 +95,7 @@ INSTALLED_APPS = [
     'reviews',
     'notifications',
     'payments',
+    'contact',
 ]
 
 AUTH_USER_MODEL = "users.User"

@@ -783,6 +783,11 @@ function initHeader({ onLogin, onSignup } = {}) {
   const authUser = document.getElementById("auth-user");
   const authUsername = document.getElementById("auth-username");
   const authStatus = document.getElementById("auth-status");
+  const userMenuBtn = document.getElementById("user-menu-btn");
+  const userDropdown = document.getElementById("user-dropdown");
+  const userAvatar = document.getElementById("user-avatar");
+  const userDropdownName = document.getElementById("user-dropdown-name");
+  const userDropdownEmail = document.getElementById("user-dropdown-email");
   const navPhotos = document.querySelector("[data-nav-photos]");
   const navPublic = document.querySelector("[data-nav-public]");
   const navDash = document.querySelector("[data-nav-dash]");
@@ -803,8 +808,22 @@ function initHeader({ onLogin, onSignup } = {}) {
     if (authUser) {
       authUser.hidden = !logged;
     }
+    const username = localStorage.getItem(STORAGE.username) || "";
     if (authUsername) {
-      authUsername.textContent = localStorage.getItem(STORAGE.username) || "";
+      authUsername.textContent = username;
+    }
+    if (userAvatar) {
+      userAvatar.textContent = (username.charAt(0) || "?").toUpperCase();
+    }
+    if (userDropdownName) {
+      userDropdownName.textContent = username;
+    }
+    if (logged && userDropdownEmail && !userDropdownEmail.textContent) {
+      fetchMe().then((me) => {
+        if (me && me.email) {
+          userDropdownEmail.textContent = me.email;
+        }
+      });
     }
     if (authStatus) {
       authStatus.textContent = "";
@@ -851,6 +870,35 @@ function initHeader({ onLogin, onSignup } = {}) {
       }
     });
   }
+
+  if (userMenuBtn && userDropdown) {
+    const closeUserMenu = () => {
+      userDropdown.classList.remove("show");
+      userMenuBtn.setAttribute("aria-expanded", "false");
+    };
+    userMenuBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = userDropdown.classList.toggle("show");
+      userMenuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (event) => {
+      if (!userDropdown.classList.contains("show")) {
+        return;
+      }
+      if (userDropdown.contains(event.target)) {
+        return;
+      }
+      if (userMenuBtn.contains(event.target)) {
+        return;
+      }
+      closeUserMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeUserMenu();
+      }
+    });
+  }
   if (menuToggle && nav) {
     const closeMenu = () => {
       nav.classList.remove("is-open");
@@ -863,7 +911,11 @@ function initHeader({ onLogin, onSignup } = {}) {
       menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     });
     nav.addEventListener("click", (event) => {
-      if (event.target.closest("a, button") && !event.target.closest("#mobile-menu-toggle")) {
+      if (
+        event.target.closest("a, button") &&
+        !event.target.closest("#mobile-menu-toggle") &&
+        !event.target.closest("#user-menu-btn")
+      ) {
         closeMenu();
       }
     });
@@ -874,7 +926,151 @@ function initHeader({ onLogin, onSignup } = {}) {
   headerUpdaters.push(update);
   update();
   initBell();
+  initContactModal();
   return { update };
+}
+
+/* Footer "Contact Us": one shared modal, injected on every page that
+   has the footer link. The message is simulated until a backend exists. */
+function initContactModal() {
+  const link = document.getElementById("footer-contact-link");
+  if (!link || document.getElementById("contact-modal")) {
+    return;
+  }
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = `
+    <div id="contact-modal" class="modal" hidden>
+      <div class="modal-panel contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <button class="modal-close" type="button" id="contact-close" aria-label="Close">&times;</button>
+        <h2 id="contact-title">Contact Support</h2>
+        <p class="modal-sub">Have a question? Send us a message and we'll get back to you within 24 hours.</p>
+        <p id="contact-identity" class="contact-identity" hidden></p>
+        <form id="contact-form" class="contact-form">
+          <div id="contact-guest-fields">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required />
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="4" maxlength="2000" required></textarea>
+          <p id="contact-status" class="form-success" role="status" hidden></p>
+          <button class="btn btn-block" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>`;
+  const modal = wrapper.firstElementChild;
+  document.body.appendChild(modal);
+
+  const form = modal.querySelector("#contact-form");
+  const status = modal.querySelector("#contact-status");
+  const guestFields = modal.querySelector("#contact-guest-fields");
+  const identity = modal.querySelector("#contact-identity");
+  const nameInput = modal.querySelector("#contact-name");
+  const emailInput = modal.querySelector("#contact-email");
+  const messageInput = modal.querySelector("#contact-message");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const showStatus = (text, ok) => {
+    status.textContent = text;
+    status.classList.toggle("form-success", ok);
+    status.classList.toggle("form-error", !ok);
+    status.hidden = false;
+  };
+
+  /* Logged-in users only see the message field; their identity comes
+     from the session and is shown as a hint. */
+  const syncIdentity = async () => {
+    const logged = isLoggedIn();
+    guestFields.hidden = logged;
+    nameInput.required = !logged;
+    emailInput.required = !logged;
+    identity.hidden = true;
+    if (!logged) {
+      return;
+    }
+    const username = localStorage.getItem(STORAGE.username) || "";
+    if (username) {
+      identity.textContent = `Sending as @${username}`;
+      identity.hidden = false;
+    }
+    const me = await fetchMe();
+    if (me) {
+      identity.textContent = `Sending as ${me.username} (${me.email})`;
+      identity.hidden = false;
+    }
+  };
+
+  const open = () => {
+    modal.hidden = false;
+    status.hidden = true;
+    syncIdentity();
+    window.setTimeout(() => {
+      (isLoggedIn() ? messageInput : nameInput).focus();
+    }, 30);
+  };
+  const close = () => {
+    modal.hidden = true;
+  };
+
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    open();
+  });
+  modal.querySelector("#contact-close").addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      close();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) {
+      close();
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const logged = isLoggedIn();
+    const data = new FormData();
+    if (!logged) {
+      data.append("name", nameInput.value.trim());
+      data.append("email", emailInput.value.trim());
+    }
+    data.append("message", messageInput.value.trim());
+
+    const headers = {};
+    const csrfMatch = document.cookie.match(
+      /(?:^|;\s*)csrftoken=([^;]+)/
+    );
+    if (csrfMatch) {
+      headers["X-CSRFToken"] = decodeURIComponent(csrfMatch[1]);
+    }
+
+    submitButton.disabled = true;
+    try {
+      const response = await apiFetch("/contact/", {
+        method: "POST",
+        body: data,
+        headers,
+      });
+      if (!response.ok) {
+        showStatus(await readError(response), false);
+        return;
+      }
+      showStatus("Thanks! We'll get back to you shortly.", true);
+      form.reset();
+      window.setTimeout(() => {
+        close();
+        status.hidden = true;
+      }, 3000);
+    } catch (error) {
+      console.error(error);
+      showStatus("Could not reach the server. Please try again.", false);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 }
 
 /* Header bell: unread badge + floating panel with the 3 latest items.

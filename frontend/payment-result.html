@@ -18,7 +18,7 @@
       }
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="/css/styles.css?v=90" />
+  <link rel="stylesheet" href="/css/styles.css?v=94" />
 </head>
 <body>
   <header class="site-header">
@@ -48,11 +48,23 @@
         <span id="auth-area">
           <button id="btn-signup" class="btn btn-ghost" hidden>Sign up</button>
           <button id="btn-login" class="btn btn-ghost">Log in</button>
-          <span id="auth-user" hidden>
-            <span class="auth-greeting">
-              Hi, <strong id="auth-username"></strong>
-            </span>
-            <button id="btn-logout" class="btn btn-ghost">Log out</button>
+                    <span id="auth-user" class="user-menu" hidden>
+            <button id="user-menu-btn" class="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-dropdown">
+              <span id="user-avatar" class="user-avatar" aria-hidden="true">?</span>
+              <span id="auth-username" class="user-name"></span>
+              <svg class="user-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="user-dropdown" class="user-dropdown">
+              <div class="user-dropdown-head">
+                <strong id="user-dropdown-name"></strong>
+                <span id="user-dropdown-email"></span>
+              </div>
+              <div class="user-dropdown-divider"></div>
+              <button id="btn-logout" class="user-logout" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Log out
+              </button>
+            </div>
           </span>
         </span>
       </nav>
@@ -69,13 +81,20 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="container">
-      Lumen — photography booking platform · API powered by Django REST Framework
+      <p>© 2026 Lumen. All rights reserved.
+        <span class="mx-2">|</span>
+        <a href="/terms" class="footer-link">Terms of Service</a>
+        <span class="mx-2">|</span>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="mx-2">|</span>
+        <a href="#" id="footer-contact-link" class="footer-link">Contact Us</a>
+      </p>
     </div>
   </footer>
 
-  <script src="/js/common.js?v=90"></script>
+  <script src="/js/common.js?v=94"></script>
   <script>
     (function () {
       var canceled = window.location.pathname.indexOf("/cancel") !== -1;

@@ -47,6 +47,7 @@ urlpatterns = [
     path("api/", include("reviews.urls")),
     path("api/", include("notifications.urls")),
     path("api/", include("payments.urls")),
+    path("api/contact/", include("contact.urls")),
     # API documentation (OpenAPI schema + Swagger UI).
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
