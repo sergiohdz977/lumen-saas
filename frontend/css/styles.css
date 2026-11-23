@@ -5092,6 +5092,22 @@ body {
   min-height: 100vh;
 }
 
+/* Flex items default to min-width:auto and auto cross-axis margins disable
+   stretching, which let wide dashboard content stretch the page horizontally
+   on mobile. Keep the page sections full-width inside the flex <body>. */
+body > * {
+  min-width: 0;
+}
+
+body > header,
+body > main,
+body > footer {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
 @supports (min-height: 100dvh) {
   body {
     min-height: 100dvh;
