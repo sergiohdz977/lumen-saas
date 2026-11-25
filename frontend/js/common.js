@@ -672,24 +672,18 @@ function formatDate(value, { withTime = false } = {}) {
 const THEME_KEY = "lumen-theme";
 
 function syncThemeButton() {
-  const button = document.getElementById("btn-theme");
-  if (!button) {
-    return;
-  }
   const dark = document.documentElement.dataset.theme === "dark";
-  const label = button.querySelector("#theme-label");
-  if (label) {
-    label.textContent = dark ? "Light mode" : "Dark mode";
-  }
-  button.setAttribute(
-    "aria-label",
-    dark ? "Switch to light mode" : "Switch to dark mode"
-  );
-  button.setAttribute(
-    "title",
-    dark ? "Switch to light mode" : "Switch to dark mode"
-  );
-  button.setAttribute("aria-pressed", String(dark));
+  const labelText = dark ? "Light mode" : "Dark mode";
+  const action = dark ? "Switch to light mode" : "Switch to dark mode";
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    const label = button.querySelector("[data-theme-label]");
+    if (label) {
+      label.textContent = labelText;
+    }
+    button.setAttribute("aria-label", action);
+    button.setAttribute("title", action);
+    button.setAttribute("aria-pressed", String(dark));
+  });
 }
 
 function applyTheme(theme, persist = true) {
@@ -744,10 +738,11 @@ function initHeader({ onLogin, onSignup } = {}) {
     themeButton.id = "btn-theme";
     themeButton.className = "nav-theme";
     themeButton.type = "button";
+    themeButton.setAttribute("data-theme-toggle", "");
     themeButton.innerHTML = `
       <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <span id="theme-label">Dark mode</span>`;
+      <span data-theme-label>Dark mode</span>`;
     const authArea = nav.querySelector("#auth-area");
     nav.insertBefore(themeButton, authArea || null);
     themeButton.addEventListener("click", () => {
@@ -755,6 +750,64 @@ function initHeader({ onLogin, onSignup } = {}) {
       applyTheme(dark ? "light" : "dark");
     });
     syncThemeButton();
+  }
+  /* Desktop: mirror the theme switch inside the account dropdown, next to
+     Log out. Hidden on mobile, where the nav already exposes it. */
+  const themeDropdown = document.getElementById("user-dropdown");
+  if (themeDropdown && !themeDropdown.querySelector(".user-theme")) {
+    const themeItem = document.createElement("button");
+    themeItem.type = "button";
+    themeItem.className = "user-theme";
+    themeItem.setAttribute("data-theme-toggle", "");
+    themeItem.innerHTML = `
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span data-theme-label>Dark mode</span>`;
+    const logoutButton = themeDropdown.querySelector("#btn-logout");
+    if (logoutButton) {
+      themeDropdown.insertBefore(themeItem, logoutButton);
+    } else {
+      themeDropdown.appendChild(themeItem);
+    }
+    themeItem.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      applyTheme(dark ? "light" : "dark");
+    });
+    syncThemeButton();
+  }
+  /* Quick account links shown in the dropdown on desktop and mobile. */
+  if (themeDropdown && !themeDropdown.querySelector(".user-profile-link")) {
+    const logoutButton = themeDropdown.querySelector("#btn-logout");
+    const profileLink = document.createElement("a");
+    profileLink.className = "user-link user-profile-link";
+    profileLink.href = "dashboard.html?tab=profile";
+    profileLink.innerHTML = `
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profile settings`;
+    const contactButton = document.createElement("button");
+    contactButton.type = "button";
+    contactButton.className = "user-link user-contact-link";
+    contactButton.innerHTML = `
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+      Contact Us`;
+    contactButton.addEventListener("click", () => {
+      themeDropdown.classList.remove("show");
+      const trigger = document.getElementById("footer-contact-link");
+      if (trigger) {
+        trigger.click();
+      }
+    });
+    const divider = document.createElement("div");
+    divider.className = "user-dropdown-divider user-logout-divider";
+    if (logoutButton) {
+      themeDropdown.insertBefore(profileLink, logoutButton);
+      themeDropdown.insertBefore(contactButton, logoutButton);
+      themeDropdown.insertBefore(divider, logoutButton);
+    } else {
+      themeDropdown.appendChild(profileLink);
+      themeDropdown.appendChild(contactButton);
+      themeDropdown.appendChild(divider);
+    }
   }
   const bellArea = document.getElementById("bell-area");
   if (bellArea && nav && menuToggle) {
