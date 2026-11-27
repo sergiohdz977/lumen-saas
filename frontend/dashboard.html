@@ -18,7 +18,7 @@
       }
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=98" />
+  <link rel="stylesheet" href="css/styles.css?v=101" />
 </head>
 <body>
   <header class="site-header">
@@ -148,9 +148,15 @@
             <h3>Public Profile</h3>
             <form id="public-profile-form" class="form-grid">
               <label for="ppf-studio">Studio</label>
-              <input id="ppf-studio" name="studio_name" maxlength="120" />
+              <div class="input-edit">
+                <input id="ppf-studio" name="studio_name" maxlength="120" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="ppf-city">City</label>
-              <input id="ppf-city" name="city" maxlength="100" />
+              <div class="input-edit">
+                <input id="ppf-city" name="city" maxlength="100" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label class="check-row" for="ppf-published">
                 <input id="ppf-published" name="is_published" type="checkbox" />
                 Published — visible in the marketplace
@@ -167,9 +173,15 @@
             <h3>Account Details</h3>
             <form id="account-form" class="form-grid">
               <label for="acc-email">Email</label>
-              <input id="acc-email" type="email" maxlength="254" autocomplete="email" />
+              <div class="input-edit">
+                <input id="acc-email" type="email" maxlength="254" autocomplete="email" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="acc-username">Username</label>
-              <input id="acc-username" maxlength="30" autocomplete="username" />
+              <div class="input-edit">
+                <input id="acc-username" maxlength="30" autocomplete="username" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label>Password</label>
               <div>
                 <button class="btn btn-ghost btn-sm" id="btn-change-password" type="button">Change password</button>
@@ -213,21 +225,45 @@
 
             <form id="studio-form" class="form-grid">
               <label for="st-studio">Studio name</label>
-              <input id="st-studio" name="studio_name" maxlength="120" />
+              <div class="input-edit">
+                <input id="st-studio" name="studio_name" maxlength="120" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-city">City</label>
-              <input id="st-city" name="city" maxlength="100" />
+              <div class="input-edit">
+                <input id="st-city" name="city" maxlength="100" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-specialties">Specialties</label>
-              <input id="st-specialties" name="specialties" maxlength="200" placeholder="weddings, portraits" />
+              <div class="input-edit">
+                <input id="st-specialties" name="specialties" maxlength="200" placeholder="weddings, portraits" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-phone">Phone</label>
-              <input id="st-phone" name="phone" maxlength="30" />
+              <div class="input-edit">
+                <input id="st-phone" name="phone" maxlength="30" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-bio">Bio (About Me)</label>
-              <textarea id="st-bio" name="bio" rows="4" placeholder="Your story, style and experience…"></textarea>
+              <div class="input-edit">
+                <textarea id="st-bio" name="bio" rows="4" placeholder="Your story, style and experience…"></textarea>
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-experience">Years of experience</label>
-              <input id="st-experience" name="years_experience" type="number" min="0" max="80" placeholder="8" />
+              <div class="input-edit">
+                <input id="st-experience" name="years_experience" type="number" min="0" max="80" placeholder="8" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-languages">Languages</label>
-              <input id="st-languages" name="languages" maxlength="200" placeholder="English, Spanish" />
+              <div class="input-edit">
+                <input id="st-languages" name="languages" maxlength="200" placeholder="English, Spanish" />
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label for="st-equipment">Equipment (optional)</label>
-              <textarea id="st-equipment" name="equipment" rows="2" placeholder="Sony A7IV, 85mm f/1.4, lighting kit…"></textarea>
+              <div class="input-edit">
+                <textarea id="st-equipment" name="equipment" rows="2" placeholder="Sony A7IV, 85mm f/1.4, lighting kit…"></textarea>
+                <svg class="input-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              </div>
               <label class="check-row" for="st-published">
                 <input id="st-published" name="is_published" type="checkbox" />
                 Published — visible in the marketplace
@@ -636,7 +672,7 @@
     </div>
   </div>
 
-  <script src="js/common.js?v=98"></script>
-  <script src="js/dashboard.js?v=98"></script>
+  <script src="js/common.js?v=101"></script>
+  <script src="js/dashboard.js?v=101"></script>
 </body>
 </html>

@@ -866,6 +866,7 @@ body:has(.modal:not([hidden])) {
 
 .lb-btn {
   position: absolute;
+  z-index: 5;
   width: 48px;
   height: 48px;
   border: 0;
@@ -1243,6 +1244,44 @@ label.check-row input {
 
 .form-actions {
   margin-top: 18px;
+}
+
+/* Editable fields: a subtle pencil hints that the value can be changed. */
+.input-edit {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.input-edit input {
+  width: 100%;
+  padding-right: 38px;
+}
+
+.input-edit textarea {
+  width: 100%;
+  padding-right: 38px;
+}
+
+.input-edit textarea + .input-edit-icon {
+  top: 12px;
+  transform: none;
+}
+
+.input-edit-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.input-edit:focus-within .input-edit-icon {
+  color: var(--accent);
 }
 
 .inline-form {
