@@ -1510,6 +1510,37 @@ label.check-row input {
   margin: 0;
 }
 
+#btn-view-public,
+#btn-stripe-dashboard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 8px 16px;
+  background-color: #2b5c6b;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+#btn-view-public:hover,
+#btn-stripe-dashboard:hover {
+  background-color: #1f4350;
+  color: #fff;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
 [data-panel="galleries"] .panel-head {
   margin-bottom: 22px;
 }

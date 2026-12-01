@@ -341,7 +341,7 @@ function renderMe() {
 
   const publicBtn = document.getElementById("btn-view-public");
   const canShowPublic =
-    me.role === "photographer" && me.profile && me.profile.is_published;
+    me.role === "photographer" && me.profile && me.profile.slug;
   if (canShowPublic) {
     publicBtn.href = `profile.html?slug=${encodeURIComponent(me.profile.slug)}`;
   }
@@ -380,10 +380,6 @@ function renderMe() {
   meStripe.classList.toggle("stripe-demo", stripeDemo);
   document.getElementById("btn-connect-stripe").hidden = stripeConnected;
   document.getElementById("pro-upgrade").hidden = profile.plan === "pro";
-  const publicUrl = `profile.html?slug=${encodeURIComponent(profile.slug)}`;
-  const viewLink = document.getElementById("studio-view-link");
-  viewLink.href = publicUrl;
-  viewLink.hidden = !profile.is_published;
   document.getElementById("me-chips").innerHTML = (profile.specialties || "")
     .split(",")
     .map((item) => item.trim())
@@ -4273,7 +4269,7 @@ function renderPaymentActions() {
             ? "Test mode: no live charges are processed."
             : "Deposits go straight to your account."
         }</p>
-        <a class="btn btn-sm" href="https://dashboard.stripe.com/test/payments" target="_blank" rel="noopener noreferrer">View Stripe Dashboard</a>
+        <a class="btn" id="btn-stripe-dashboard" href="https://dashboard.stripe.com/test/payments" target="_blank" rel="noopener noreferrer">View Stripe Dashboard</a>
       </div>`;
     return;
   }
