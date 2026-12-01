@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Lumen API
+  title: LensLink API
   version: 1.0.0
   description: 'Photography SaaS: auth and roles, marketplace, bookings, private galleries,
     reviews, notifications, Stripe payments and Pro subscriptions.'

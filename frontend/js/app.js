@@ -40,12 +40,12 @@ const translations = {
     "hero.cta": "Explore photographers", "hero.note": "Curated for memorable moments",
     "trust.discover": "Discover with intention", "trust.compare": "Compare the details", "trust.book": "Book with confidence", "trust.caption": "Your next chapter, beautifully framed.",
     "guide.eyebrow": "A simpler way to begin", "guide.title": "Your perfect session,", "guide.titleAccent": "in three thoughtful steps.",
-    "guide.intro": "Lumen brings the right details forward so choosing a photographer feels as natural as the story you want to tell.",
+    "guide.intro": "LensLink brings the right details forward so choosing a photographer feels as natural as the story you want to tell.",
     "guide.step1.title": "Discover your match", "guide.step1.body": "Search by city, specialty and style to find a photographer who sees things your way.",
     "guide.step2.title": "See the feeling", "guide.step2.body": "Explore portfolios, packages and reviews before you choose the energy that fits.",
     "guide.step3.title": "Make it yours", "guide.step3.body": "Send a request, secure your date and keep every important detail in one place.",
     "search.city": "City — e.g. Madrid", "search.specialty": "Specialty — e.g. weddings", "search.more": "More filters", "search.hide": "Hide filters", "search.anyRating": "Any rating", "search.anyPrice": "Any price", "search.submit": "Search", "search.clear": "Clear",
-    "footer": "Lumen — photography booking platform · API powered by Django REST Framework", "status.loading": "Loading photographers…", "status.empty": "No photographers match your search.", "status.apiError": "Could not reach the API. Is the server running on port 8000?", "card.locationUnset": "Location not set", "card.noBio": "This photographer has not added a bio yet.", "card.new": "New", "auth.invalid": "Invalid username or password.", "auth.unreachable": "Could not reach the API. Is the server running?", "auth.accountCreated": "Account created! Log in to continue."
+    "footer": "LensLink — photography booking platform · API powered by Django REST Framework", "status.loading": "Loading photographers…", "status.empty": "No photographers match your search.", "status.apiError": "Could not reach the API. Is the server running on port 8000?", "card.locationUnset": "Location not set", "card.noBio": "This photographer has not added a bio yet.", "card.new": "New", "auth.invalid": "Invalid username or password.", "auth.unreachable": "Could not reach the API. Is the server running?", "auth.accountCreated": "Account created! Log in to continue."
   },
   es: {
     "language.label": "Idioma", "notifications.all": "Ver todas las notificaciones", "auth.hi": "Hola",
@@ -56,12 +56,12 @@ const translations = {
     "hero.subtitle": "Descubre estudios, explora sus especialidades y reserva en minutos. Una forma más cuidada de encontrar la mirada adecuada para cada ocasión.", "hero.cta": "Explorar fotógrafos", "hero.note": "Selección para momentos memorables",
     "trust.discover": "Descubre con intención", "trust.compare": "Compara los detalles", "trust.book": "Reserva con confianza", "trust.caption": "Tu próxima historia, enmarcada con intención.",
     "guide.eyebrow": "Una forma más sencilla de empezar", "guide.title": "Tu sesión ideal,", "guide.titleAccent": "en tres pasos pensados para ti.",
-    "guide.intro": "Lumen pone los detalles importantes en primer plano para que elegir fotógrafo se sienta tan natural como la historia que quieres contar.",
+    "guide.intro": "LensLink pone los detalles importantes en primer plano para que elegir fotógrafo se sienta tan natural como la historia que quieres contar.",
     "guide.step1.title": "Encuentra tu mirada", "guide.step1.body": "Busca por ciudad, especialidad y estilo para encontrar un fotógrafo que vea las cosas como tú.",
     "guide.step2.title": "Siente el estilo", "guide.step2.body": "Explora portafolios, paquetes y reseñas antes de elegir la energía que más encaja contigo.",
     "guide.step3.title": "Hazlo tuyo", "guide.step3.body": "Envía una solicitud, asegura tu fecha y guarda cada detalle importante en un solo lugar.",
     "search.city": "Ciudad — ej. Madrid", "search.specialty": "Especialidad — ej. bodas", "search.more": "Más filtros", "search.hide": "Ocultar filtros", "search.anyRating": "Cualquier valoración", "search.anyPrice": "Cualquier precio", "search.submit": "Buscar", "search.clear": "Limpiar",
-    "footer": "Lumen — plataforma de reservas fotográficas · API desarrollada con Django REST Framework", "status.loading": "Cargando fotógrafos…", "status.empty": "Ningún fotógrafo coincide con tu búsqueda.", "status.apiError": "No se pudo conectar con la API. ¿Está funcionando el servidor en el puerto 8000?", "card.locationUnset": "Ubicación no indicada", "card.noBio": "Este fotógrafo aún no ha añadido una biografía.", "card.new": "Nuevo", "auth.invalid": "El usuario o la contraseña no son válidos.", "auth.unreachable": "No se pudo conectar con la API. ¿Está funcionando el servidor?", "auth.accountCreated": "Cuenta creada. Inicia sesión para continuar."
+    "footer": "LensLink — plataforma de reservas fotográficas · API desarrollada con Django REST Framework", "status.loading": "Cargando fotógrafos…", "status.empty": "Ningún fotógrafo coincide con tu búsqueda.", "status.apiError": "No se pudo conectar con la API. ¿Está funcionando el servidor en el puerto 8000?", "card.locationUnset": "Ubicación no indicada", "card.noBio": "Este fotógrafo aún no ha añadido una biografía.", "card.new": "Nuevo", "auth.invalid": "El usuario o la contraseña no son válidos.", "auth.unreachable": "No se pudo conectar con la API. ¿Está funcionando el servidor?", "auth.accountCreated": "Cuenta creada. Inicia sesión para continuar."
   }
 };
 

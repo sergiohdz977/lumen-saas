@@ -57,7 +57,7 @@ function updateOwnerBanner() {
 }
 
 function renderProfile(p) {
-  document.title = `${p.studio_name || p.username} — Lumen`;
+  document.title = `${p.studio_name || p.username} — LensLink`;
   const name = p.studio_name || p.username;
   const avatar = document.getElementById("p-avatar");
   const initial = (name || "?").charAt(0).toUpperCase();

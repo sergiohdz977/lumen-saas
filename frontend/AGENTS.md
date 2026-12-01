@@ -1,7 +1,7 @@
-# Lumen: project context for AI assistants
+# LensLink: project context for AI assistants
 
 ## What this project is
-Lumen is a backend API (Django REST Framework) for a photography marketplace and management tool.
+LensLink is a backend API (Django REST Framework) for a photography marketplace and management tool.
 Photographers manage their clients, bookings and photo deliveries. Customers can browse
 photographer profiles and catalogs and request a booking.
 

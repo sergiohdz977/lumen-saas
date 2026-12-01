@@ -210,7 +210,7 @@ async function loadGallery() {
       throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
-    document.title = `${data.gallery.shoot_title || "Gallery"} — Lumen`;
+    document.title = `${data.gallery.shoot_title || "Gallery"} — LensLink`;
     document.getElementById("g-title").textContent =
       data.gallery.shoot_title || "Gallery";
     document.getElementById("g-meta").textContent = `Shared ${formatDate(

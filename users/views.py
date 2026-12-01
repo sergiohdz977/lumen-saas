@@ -137,10 +137,10 @@ class AccountRecoveryView(APIView):
         user = User.objects.filter(email__iexact=email).first()
         if user:
             if action == "username":
-                subject = "Your Lumen username"
+                subject = "Your LensLink username"
                 message = (
                     f"Hi {user.username},\n\n"
-                    f"Your Lumen username is: {user.username}\n\n"
+                    f"Your LensLink username is: {user.username}\n\n"
                     "If you did not request this, you can ignore this email."
                 )
             else:
@@ -150,10 +150,10 @@ class AccountRecoveryView(APIView):
                     f"{request.build_absolute_uri('/')}"
                     f"?reset={uid}:{token}"
                 )
-                subject = "Reset your Lumen password"
+                subject = "Reset your LensLink password"
                 message = (
                     f"Hi {user.username},\n\n"
-                    "Use this link to choose a new Lumen password:\n\n"
+                    "Use this link to choose a new LensLink password:\n\n"
                     f"{reset_url}\n\n"
                     "This link expires after it is used. If you did not request "
                     "this, you can ignore this email."

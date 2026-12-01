@@ -1,6 +1,6 @@
-# Lumen — Architecture & Operations
+# LensLink — Architecture & Operations
 
-Lumen is a photography marketplace and client workspace. The application keeps the product deliberately small at the edge: Django serves the API and the static web client, while PostgreSQL, Redis and the selected media provider handle persistence, asynchronous work and photo storage.
+LensLink is a photography marketplace and client workspace. The application keeps the product deliberately small at the edge: Django serves the API and the static web client, while PostgreSQL, Redis and the selected media provider handle persistence, asynchronous work and photo storage.
 
 ## Product boundaries
 
@@ -58,4 +58,4 @@ Production deployments should set `DJANGO_DEBUG=0`, a real `DJANGO_SECRET_KEY`, 
 
 ## Design direction
 
-The interface uses an editorial studio language: cool slate surfaces, a deep teal action color, generous spacing and quiet borders. The visual system is intentionally free of vendor badges, generated-art labels or third-party watermarks so the product identity remains Lumen's.
+The interface uses an editorial studio language: cool slate surfaces, a deep teal action color, generous spacing and quiet borders. The visual system is intentionally free of vendor badges, generated-art labels or third-party watermarks so the product identity remains LensLink's.

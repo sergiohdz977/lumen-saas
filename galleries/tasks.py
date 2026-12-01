@@ -90,7 +90,7 @@ def gallery_ready_email(gallery_id):
                 f"Hello {client.name},\n\n"
                 f'The photos of "{gallery.shoot.title}" are now available.\n'
                 f"Private link (valid for 7 days): {link}\n\n"
-                "Lumen\n"
+                "LensLink\n"
             ),
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[to_email],

@@ -1,4 +1,4 @@
-/* Shared helpers for every Lumen page.
+/* Shared helpers for every LensLink page.
    Plain script (no build step): load this first, then the page script.
    Page scripts must NOT redeclare API/STORAGE/escapeHtml. */
 
@@ -1443,7 +1443,7 @@ function showWelcomeOnce({ username, role, name, onGo } = {}) {
   const isPhotographer = role === "photographer";
   const title = isPhotographer
     ? `Welcome to your Studio, ${name || username}`
-    : `Welcome to Lumen, ${name || username}`;
+    : `Welcome to LensLink, ${name || username}`;
   const text = isPhotographer
     ? "This is your command center. Here you can manage your bookings, chat and negotiate with clients, manage your portfolio, and track your earnings. Let's get your business running!"
     : "From here you can track your bookings, chat directly with photographers to negotiate details, manage your payments, and download your final photos securely.";

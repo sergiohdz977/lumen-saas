@@ -26,7 +26,7 @@ def booking_accepted_email(booking_id):
             f"Hello {booking.customer.username},\n\n"
             f'Your shoot "{booking.package.title}" was accepted for '
             f"{booking.date.strftime('%d/%m/%Y %H:%M')}.\n\n"
-            "You can check its status in Lumen.\n"
+            "You can check its status in LensLink.\n"
         ),
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[booking.customer.email],

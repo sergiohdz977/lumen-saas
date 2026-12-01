@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-All notable changes to Lumen, grouped by roadmap phase (the full roadmap
+All notable changes to LensLink, grouped by roadmap phase (the full roadmap
 lives in `AGENTS-1.md`). Test counts in parentheses show the state of the
 suite after each step.
 

@@ -1,4 +1,4 @@
-# Lumen UI refinement
+# LensLink UI refinement
 
 - [x] Refresh the public landing-page hero with a stronger visual focal point and clearer discovery CTA.
 - [x] Add subtle reveal, hover and ambient background motion with reduced-motion support.

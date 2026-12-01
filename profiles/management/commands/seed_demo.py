@@ -11,7 +11,7 @@ DEMO_PROFILES = [
     {
         "username": "demofoto",
         "email": "demofoto@example.com",
-        "studio_name": "Lumen Demo Studio",
+        "studio_name": "LensLink Demo Studio",
         "city": "La Habana",
         "specialties": "Portraits, Events",
         "bio": (

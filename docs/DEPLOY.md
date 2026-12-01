@@ -1,6 +1,6 @@
 # Deploy (Railway)
 
-Lumen runs on Railway with the GitHub repo connected. The stack is a web
+LensLink runs on Railway with the GitHub repo connected. The stack is a web
 service (Daphne, HTTP + WebSockets), a Celery worker (thumbnails and emails)
 and the managed PostgreSQL + Redis plugins.
 

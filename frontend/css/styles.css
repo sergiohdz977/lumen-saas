@@ -522,31 +522,36 @@ body:has(.modal:not([hidden])) {
   margin-bottom: 24px;
 }
 
-/* 3. El ǭrea de la foto (Fondo gris para que resalte) */
-/* El contenedor padre debe cortar lo que sobresalga */
+/* 3. Sala oscura: mismo negro en sala, lienzo y exterior del haz */
 .crop-area {
-  background-color: #f1f5f9 !important;
+  background-color: #111 !important;
   border-radius: 8px;
-  overflow: hidden; /* CRUCIAL: Corta la imagen que se sale */
+  overflow: hidden; /* corta cualquier desborde al borde de la sala */
   height: 300px;
   position: relative;
   margin-bottom: 20px;
 }
 
-/* 4. Estilos forzados para Croppie (para que no se descontrole) */
-/* Forzar a Croppie a que ocupe exactamente el tamaño del contenedor */
+#crop-container,
+.croppie-container {
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #111 !important;
+}
+
+/* 4. Lienzo Croppie: oscuro, sin marco gris/blanco */
 .cr-boundary {
   width: 100% !important;
   height: 100% !important;
-  border-radius: 8px;
-  background-color: #f1f5f9 !important;
+  background-color: #111 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
 }
 
-/* El círculo de recorte */
+/* Haz de luz: solo el círculo destaca; el exterior se funde con la sala */
 .cr-viewport {
-  border: 3px solid white !important; /* Borde blanco más grueso */
-  /* Esto es lo que oscurece el fondo fuera del círculo: */
-  box-shadow: 0 0 0 9999em rgba(0, 0, 0, 0.6) !important;
+  border: 2px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 9999em #111 !important;
 }
 
 .cr-viewport.cr-vp-circle {
@@ -557,22 +562,23 @@ body:has(.modal:not([hidden])) {
   border-radius: 8px !important;
 }
 
-/* 5. El slider de zoom */
+/* 5. Slider visible sobre la sala oscura */
 .cr-slider-wrap {
   position: absolute;
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  width: 70% !important; /* Un poco más corta */
-  margin: 0 !important; /* Mantiene el slider visible dentro del crop-area */
+  width: 70% !important;
+  margin: 0 !important;
   z-index: 2;
+  background: transparent !important;
 }
 
 .cr-slider {
   display: block;
   width: 100% !important;
   padding: 0 !important;
-  background-color: #cbd5e1 !important; /* Gris un poco más oscuro */
+  background-color: rgba(255, 255, 255, 0.35) !important;
   height: 6px !important;
   border-radius: 6px !important;
   outline: none !important;
@@ -582,7 +588,7 @@ body:has(.modal:not([hidden])) {
 
 .cr-slider::-webkit-slider-runnable-track {
   height: 6px !important;
-  background: #cbd5e1 !important;
+  background: rgba(255, 255, 255, 0.35) !important;
   border: 0 !important;
   border-radius: 6px !important;
 }
@@ -590,30 +596,31 @@ body:has(.modal:not([hidden])) {
 .cr-slider::-webkit-slider-thumb {
   -webkit-appearance: none !important;
   appearance: none !important;
-  background-color: #2b5c6b !important;
-  width: 20px !important;
-  height: 20px !important;
+  background-color: #ffffff !important;
+  width: 18px !important;
+  height: 18px !important;
   border-radius: 50% !important;
   cursor: grab;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  margin-top: -7px; /* Centra la bolita en la línea */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  margin-top: -6px;
+  border: 0 !important;
 }
 
 .cr-slider::-moz-range-track {
   height: 6px !important;
-  background: #cbd5e1 !important;
+  background: rgba(255, 255, 255, 0.35) !important;
   border: 0 !important;
   border-radius: 6px !important;
 }
 
 .cr-slider::-moz-range-thumb {
-  width: 20px !important;
-  height: 20px !important;
+  width: 18px !important;
+  height: 18px !important;
   border-radius: 50% !important;
-  border: 2px solid #ffffff !important;
-  background-color: #2b5c6b !important;
+  border: 0 !important;
+  background-color: #ffffff !important;
   cursor: grab;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 /* 6. Botones de acciÃ³n */
 .crop-actions {
@@ -3301,7 +3308,7 @@ a.bell-item {
 }
 
 
-/* Lumen visual system: editorial, calm and conversion-focused. */
+/* LensLink visual system: editorial, calm and conversion-focused. */
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

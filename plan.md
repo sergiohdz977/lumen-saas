@@ -1,4 +1,4 @@
-# Lumen UI refinement
+# LensLink UI refinement
 
 ## Direction
 

@@ -1,4 +1,4 @@
-# Lumen — Audit report
+# LensLink — Audit report
 
 ## Scope
 
@@ -27,4 +27,4 @@ The test suite intentionally exercises a truncated JPEG fixture and logs the exp
 
 ## Delivery status
 
-The final local commit is `ab91544f52280a4d92edd943db94aeaeae69428d` (`Polish Lumen interface and harden payment mode`). It has not been pushed because this session has no authenticated GitHub connector. Railway was not modified because no authenticated Railway connection or exact project identifier was available, and deleting a Railway project is irreversible.
+The final local commit is `ab91544f52280a4d92edd943db94aeaeae69428d` (`Polish LensLink interface and harden payment mode`). It has not been pushed because this session has no authenticated GitHub connector. Railway was not modified because no authenticated Railway connection or exact project identifier was available, and deleting a Railway project is irreversible.

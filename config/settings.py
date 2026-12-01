@@ -308,7 +308,7 @@ EMAIL_PORT = int(_env("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = _env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = _env("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = _env("EMAIL_USE_TLS", "1") == "1"
-DEFAULT_FROM_EMAIL = _env("DEFAULT_FROM_EMAIL", "Lumen <no-reply@lumen.local>")
+DEFAULT_FROM_EMAIL = _env("DEFAULT_FROM_EMAIL", "LensLink <no-reply@lenslink.local>")
 SITE_URL = os.getenv("SITE_URL", "http://127.0.0.1:8000")
 
 REST_FRAMEWORK = {
@@ -325,7 +325,7 @@ REST_FRAMEWORK = {
 
 # Interactive API documentation (Swagger UI at /api/docs/).
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Lumen API",
+    "TITLE": "LensLink API",
     "DESCRIPTION": (
         "Photography SaaS: auth and roles, marketplace, bookings, "
         "private galleries, reviews, notifications, Stripe payments "
