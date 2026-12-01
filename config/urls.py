@@ -77,7 +77,7 @@ urlpatterns = [
         RedirectView.as_view(url="/dashboard.html?tab=profile"),
     ),
     re_path(
-        r"^(?P<path>(?:css|js|img)/[A-Za-z0-9._/-]+)$",
+        r"^(?P<path>(?:css|js|img|vendor)/[A-Za-z0-9._/-]+)$",
         frontend_asset,
         name="frontend-assets",
     ),

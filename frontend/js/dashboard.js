@@ -430,126 +430,6 @@ function renderProfilePicture() {
   renderGettingStarted();
 }
 
-const cropState = {
-  scale: 1,
-  minScale: 1,
-  tx: 0,
-  ty: 0,
-  rotation: 0,
-  objectUrl: null,
-};
-
-function cropStageSize() {
-  const stage = document.getElementById("crop-stage");
-  return stage.clientWidth || 300;
-}
-
-function cropRotatedDims() {
-  const img = document.getElementById("crop-img");
-  const swapped = (cropState.rotation / 90) % 2 !== 0;
-  return swapped
-    ? { w: img.naturalHeight, h: img.naturalWidth }
-    : { w: img.naturalWidth, h: img.naturalHeight };
-}
-
-function cropMinScale() {
-  const { w, h } = cropRotatedDims();
-  const size = cropStageSize();
-  return Math.max(size / w, size / h);
-}
-
-function clampCrop() {
-  const size = cropStageSize();
-  const { w, h } = cropRotatedDims();
-  const maxX = Math.max(0, (w * cropState.scale - size) / 2);
-  const maxY = Math.max(0, (h * cropState.scale - size) / 2);
-  cropState.tx = Math.min(maxX, Math.max(-maxX, cropState.tx));
-  cropState.ty = Math.min(maxY, Math.max(-maxY, cropState.ty));
-}
-
-function renderCrop() {
-  const img = document.getElementById("crop-img");
-  clampCrop();
-  img.style.transform =
-    `translate(-50%, -50%) translate(${cropState.tx}px, ${cropState.ty}px)` +
-    ` rotate(${cropState.rotation}deg) scale(${cropState.scale})`;
-}
-
-function resetCrop(resetRotation) {
-  if (resetRotation) {
-    cropState.rotation = 0;
-  }
-  cropState.minScale = cropMinScale();
-  cropState.scale = cropState.minScale;
-  cropState.tx = 0;
-  cropState.ty = 0;
-  document.getElementById("crop-zoom").value = "1";
-  renderCrop();
-}
-
-function closeCropModal() {
-  document.getElementById("pp-crop-modal").hidden = true;
-  if (cropState.objectUrl) {
-    URL.revokeObjectURL(cropState.objectUrl);
-    cropState.objectUrl = null;
-  }
-  document.getElementById("crop-img").removeAttribute("src");
-}
-
-function openCropModal(file) {
-  const img = document.getElementById("crop-img");
-  if (cropState.objectUrl) {
-    URL.revokeObjectURL(cropState.objectUrl);
-  }
-  cropState.objectUrl = URL.createObjectURL(file);
-  img.onload = () => {
-    resetCrop(true);
-    document.getElementById("pp-crop-modal").hidden = false;
-  };
-  img.onerror = () => {
-    closeCropModal();
-    showToast("Could not read that image.");
-  };
-  img.src = cropState.objectUrl;
-}
-
-function buildCroppedFile() {
-  const img = document.getElementById("crop-img");
-  const out = 512;
-  const size = cropStageSize();
-  const canvas = document.createElement("canvas");
-  canvas.width = out;
-  canvas.height = out;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, out, out);
-  ctx.save();
-  ctx.translate(out / 2, out / 2);
-  ctx.scale(out / size, out / size);
-  ctx.translate(cropState.tx, cropState.ty);
-  ctx.rotate((cropState.rotation * Math.PI) / 180);
-  ctx.scale(cropState.scale, cropState.scale);
-  ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-  ctx.restore();
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) {
-          reject(new Error("Crop failed"));
-          return;
-        }
-        resolve(
-          new File([blob], "profile-picture.jpg", {
-            type: "image/jpeg",
-          })
-        );
-      },
-      "image/jpeg",
-      0.92
-    );
-  });
-}
-
 async function uploadProfilePicture(file) {
   const form = new FormData();
   form.append("profile_picture", file);
@@ -568,76 +448,179 @@ async function uploadProfilePicture(file) {
   return true;
 }
 
+/* ------------------------- image crop (Croppie) ------------------------- */
+
+const imageCropState = {
+  instance: null,
+  mode: "avatar",
+  objectUrl: null,
+  saving: false,
+};
+
+function imageCropOptions(mode) {
+  if (mode === "cover") {
+    return {
+      viewport: { width: 280, height: 105, type: "square" },
+      boundary: { width: 300, height: 300 },
+      showZoomer: true,
+      enableOrientation: true,
+      enforceBoundary: true,
+    };
+  }
+  return {
+    viewport: { width: 200, height: 200, type: "circle" },
+    boundary: { width: 300, height: 300 },
+    showZoomer: true,
+    enableOrientation: true,
+    enforceBoundary: true,
+  };
+}
+
+function destroyImageCropper() {
+  if (imageCropState.instance) {
+    imageCropState.instance.destroy();
+    imageCropState.instance = null;
+  }
+  const container = document.getElementById("crop-container");
+  if (container) {
+    container.innerHTML = "";
+  }
+}
+
+function closeImageCropper() {
+  const modal = document.getElementById("crop-modal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+  document.body.classList.remove("crop-modal-open");
+  destroyImageCropper();
+  if (imageCropState.objectUrl) {
+    URL.revokeObjectURL(imageCropState.objectUrl);
+    imageCropState.objectUrl = null;
+  }
+}
+
+function openImageCropper(file, mode) {
+  if (!file) {
+    return;
+  }
+  if (!file.type || !file.type.startsWith("image/")) {
+    showToast("Please choose an image file.");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast("Image must be 5 MB or smaller.");
+    return;
+  }
+  if (typeof Croppie === "undefined") {
+    showToast("Image editor could not load. Try again.");
+    return;
+  }
+  const modal = document.getElementById("crop-modal");
+  const container = document.getElementById("crop-container");
+  if (!modal || !container) {
+    return;
+  }
+  imageCropState.mode = mode === "cover" ? "cover" : "avatar";
+  destroyImageCropper();
+  if (imageCropState.objectUrl) {
+    URL.revokeObjectURL(imageCropState.objectUrl);
+  }
+  imageCropState.objectUrl = URL.createObjectURL(file);
+  modal.style.display = "flex";
+  document.body.classList.add("crop-modal-open");
+  container.classList.toggle("crop-round", imageCropState.mode === "avatar");
+  imageCropState.instance = new Croppie(
+    container,
+    imageCropOptions(imageCropState.mode)
+  );
+  imageCropState.instance
+    .bind({ url: imageCropState.objectUrl })
+    .catch(() => {
+      showToast("Could not read that image.");
+      closeImageCropper();
+    });
+}
+
+async function saveImageCrop() {
+  if (!imageCropState.instance || imageCropState.saving) {
+    return;
+  }
+  const saveButton = document.getElementById("crop-save");
+  const isCover = imageCropState.mode === "cover";
+  imageCropState.saving = true;
+  if (saveButton) {
+    saveButton.disabled = true;
+  }
+  try {
+    const blob = await imageCropState.instance.result({
+      type: "blob",
+      format: "jpeg",
+      quality: 0.9,
+      circle: false,
+      size: isCover
+        ? { width: 1280, height: 480 }
+        : { width: 512, height: 512 },
+    });
+    const file = new File(
+      [blob],
+      isCover ? "cover-photo.jpg" : "profile-picture.jpg",
+      { type: "image/jpeg" }
+    );
+    const done = isCover
+      ? await uploadCoverPhoto(file)
+      : await uploadProfilePicture(file);
+    if (done) {
+      closeImageCropper();
+    }
+  } catch (error) {
+    console.error(error);
+    showToast("Crop failed. Try another photo.");
+  } finally {
+    imageCropState.saving = false;
+    if (saveButton) {
+      saveButton.disabled = false;
+    }
+  }
+}
+
+function wireImageCropper() {
+  const modal = document.getElementById("crop-modal");
+  if (!modal) {
+    return;
+  }
+  const cancel = document.getElementById("crop-cancel");
+  const save = document.getElementById("crop-save");
+  if (cancel) {
+    cancel.addEventListener("click", closeImageCropper);
+  }
+  if (save) {
+    save.addEventListener("click", saveImageCrop);
+  }
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeImageCropper();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.style.display === "flex") {
+      closeImageCropper();
+    }
+  });
+}
+
 function wireProfilePictureUpload() {
   const button = document.getElementById("btn-upload-pp");
   const input = document.getElementById("pp-file");
-  const zoom = document.getElementById("crop-zoom");
-  const stage = document.getElementById("crop-stage");
+  if (!button || !input) {
+    return;
+  }
 
   button.addEventListener("click", () => input.click());
   input.addEventListener("change", () => {
     const file = input.files && input.files[0];
     input.value = "";
-    if (!file) {
-      return;
-    }
-    if (file.size > 2 * 1024 * 1024) {
-      showToast("Image must be 2 MB or smaller.");
-      return;
-    }
-    if (!file.type || !file.type.startsWith("image/")) {
-      showToast("Please choose an image file.");
-      return;
-    }
-    openCropModal(file);
-  });
-
-  document
-    .getElementById("pp-crop-close")
-    .addEventListener("click", closeCropModal);
-  document
-    .getElementById("crop-cancel")
-    .addEventListener("click", closeCropModal);
-
-  zoom.addEventListener("input", () => {
-    cropState.scale = cropState.minScale * Number(zoom.value);
-    renderCrop();
-  });
-  document.getElementById("crop-zoom-in").addEventListener("click", () => {
-    zoom.value = String(Math.min(4, Number(zoom.value) + 0.15));
-    zoom.dispatchEvent(new Event("input"));
-  });
-  document.getElementById("crop-zoom-out").addEventListener("click", () => {
-    zoom.value = String(Math.max(1, Number(zoom.value) - 0.15));
-    zoom.dispatchEvent(new Event("input"));
-  });
-  document.getElementById("crop-rotate").addEventListener("click", () => {
-    cropState.rotation = (cropState.rotation + 90) % 360;
-    resetCrop(false);
-  });
-  document
-    .getElementById("crop-reset")
-    .addEventListener("click", () => resetCrop(true));
-
-  let drag = null;
-  stage.addEventListener("pointerdown", (event) => {
-    drag = { x: event.clientX, y: event.clientY };
-    stage.setPointerCapture(event.pointerId);
-  });
-  stage.addEventListener("pointermove", (event) => {
-    if (!drag) {
-      return;
-    }
-    cropState.tx += event.clientX - drag.x;
-    cropState.ty += event.clientY - drag.y;
-    drag = { x: event.clientX, y: event.clientY };
-    renderCrop();
-  });
-  stage.addEventListener("pointerup", () => {
-    drag = null;
-  });
-  stage.addEventListener("pointercancel", () => {
-    drag = null;
+    openImageCropper(file, "avatar");
   });
 
   const preview = document.getElementById("pp-preview");
@@ -702,25 +685,6 @@ function wireProfilePictureUpload() {
       } catch (error) {
         console.error(error);
         showToast("Could not remove the photo. Try again.");
-      }
-    });
-
-  document
-    .getElementById("crop-upload")
-    .addEventListener("click", async () => {
-      const uploadButton = document.getElementById("crop-upload");
-      uploadButton.disabled = true;
-      try {
-        const file = await buildCroppedFile();
-        const done = await uploadProfilePicture(file);
-        if (done) {
-          closeCropModal();
-        }
-      } catch (error) {
-        console.error(error);
-        showToast("Crop failed. Try another photo.");
-      } finally {
-        uploadButton.disabled = false;
       }
     });
 }
@@ -3786,12 +3750,13 @@ async function uploadCoverPhoto(file) {
   });
   if (!response.ok) {
     showToast(await readError(response));
-    return;
+    return false;
   }
   const data = await response.json();
   me.profile = { ...me.profile, cover_image: data.cover_image };
   renderCoverPreview();
   showToast("Cover photo updated.");
+  return true;
 }
 
 function wireCoverUpload() {
@@ -3802,21 +3767,13 @@ function wireCoverUpload() {
     return;
   }
   button.addEventListener("click", () => input.click());
-  input.addEventListener("change", async () => {
+  input.addEventListener("change", () => {
     const file = input.files && input.files[0];
     input.value = "";
     if (!file) {
       return;
     }
-    if (file.size > 4 * 1024 * 1024) {
-      showToast("Image must be 4 MB or smaller.");
-      return;
-    }
-    if (!file.type || !file.type.startsWith("image/")) {
-      showToast("Please choose an image file.");
-      return;
-    }
-    await uploadCoverPhoto(file);
+    openImageCropper(file, "cover");
   });
   if (removeBtn) {
     removeBtn.addEventListener("click", async () => {
@@ -4696,6 +4653,7 @@ function initChatInfoModal() {
 }
 
 initHeader();
+wireImageCropper();
 wireProfilePictureUpload();
 wireCoverUpload();
 wireAccountActions();

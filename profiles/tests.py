@@ -1045,9 +1045,9 @@ class ProfilePictureUploadTests(TestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
-    def test_upload_rejects_files_over_two_megabytes(self):
+    def test_upload_rejects_files_over_five_megabytes(self):
         self.api.force_authenticate(self.photographer)
-        oversized = b"0" * (2 * 1024 * 1024 + 1)
+        oversized = b"0" * (5 * 1024 * 1024 + 1)
         response = self._upload(content=oversized, name="big.png")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 

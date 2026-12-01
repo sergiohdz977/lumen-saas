@@ -18,7 +18,8 @@
       }
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=103" />
+  <link rel="stylesheet" href="vendor/croppie/croppie.min.css" />
+  <link rel="stylesheet" href="css/styles.css?v=112" />
 </head>
 <body>
   <header class="site-header">
@@ -138,7 +139,7 @@
               <div id="pp-preview" class="pp-preview"></div>
               <div>
                 <button class="btn btn-sm" id="btn-upload-pp" type="button">Upload new photo</button>
-                <p class="meta">JPG or PNG, up to 2 MB.</p>
+                <p class="meta">JPG or PNG, up to 5 MB.</p>
               </div>
             </div>
             <input type="file" id="pp-file" accept="image/png,image/jpeg" hidden>
@@ -217,7 +218,7 @@
               <div>
                 <button class="btn btn-sm" id="btn-upload-cover" type="button">Upload cover photo</button>
                 <button class="btn btn-ghost btn-sm" id="btn-remove-cover" type="button" hidden>Remove</button>
-                <p class="meta">Banner behind your profile photo. JPG or PNG, up to 4 MB.</p>
+                <p class="meta">Banner behind your profile photo. JPG or PNG, up to 5 MB.</p>
               </div>
             </div>
             <input type="file" id="cover-file" accept="image/png,image/jpeg" hidden>
@@ -562,27 +563,16 @@
     </div>
   </div>
 
-  <div id="pp-crop-modal" class="modal" hidden>
-    <div class="modal-panel modal-panel-crop">
-      <button class="modal-close" id="pp-crop-close" type="button" aria-label="Close">&times;</button>
-      <h2>Crop your photo</h2>
-      <p class="modal-sub">Drag to move, zoom and rotate until the circle looks right. Square output.</p>
-      <div class="crop-stage" id="crop-stage">
-        <img id="crop-img" alt="Crop preview" draggable="false">
-        <div class="crop-frame" aria-hidden="true"></div>
-      </div>
-      <div class="crop-controls">
-        <button class="btn btn-ghost btn-sm" id="crop-zoom-out" type="button" aria-label="Zoom out">−</button>
-        <input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
-        <button class="btn btn-ghost btn-sm" id="crop-zoom-in" type="button" aria-label="Zoom in">+</button>
-      </div>
-      <div class="crop-controls">
-        <button class="btn btn-ghost btn-sm" id="crop-rotate" type="button">Rotate 90°</button>
-        <button class="btn btn-ghost btn-sm" id="crop-reset" type="button">Reset</button>
+  <div class="crop-modal-overlay" id="crop-modal">
+    <div class="crop-modal-box">
+      <h2 class="crop-title">Adjust your photo</h2>
+      <p class="crop-subtitle">Drag to reposition and zoom until it looks right.</p>
+      <div class="crop-area">
+        <div id="crop-container"></div>
       </div>
       <div class="crop-actions">
-        <button class="btn btn-ghost" id="crop-cancel" type="button">Cancel</button>
-        <button class="btn" id="crop-upload" type="button">Upload</button>
+        <button type="button" id="crop-cancel" class="btn-crop-cancel">Cancel</button>
+        <button type="button" id="crop-save" class="btn-crop-save">Save &amp; Upload</button>
       </div>
     </div>
   </div>
@@ -592,7 +582,7 @@
       <button class="modal-close" id="pp-viewer-close" type="button" aria-label="Close">&times;</button>
       <h2>Profile picture</h2>
       <img id="pp-viewer-img" class="pp-viewer-img" alt="Profile picture">
-      <div class="crop-actions">
+      <div class="pp-viewer-actions">
         <button class="btn btn-ghost" id="pp-viewer-replace" type="button">Replace</button>
         <button class="btn" id="pp-viewer-remove" type="button">Remove photo</button>
       </div>
@@ -671,7 +661,8 @@
     </div>
   </div>
 
+  <script src="vendor/croppie/croppie.min.js"></script>
   <script src="js/common.js?v=101"></script>
-  <script src="js/dashboard.js?v=104"></script>
+  <script src="js/dashboard.js?v=112"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #f6f8fb;
   --panel: #ffffff;
   --panel-2: #f1f4f8;
@@ -484,62 +484,168 @@ body:has(.modal:not([hidden])) {
   color: var(--text);
 }
 
-.modal-panel-crop {
-  max-width: 400px;
+/* 1. El fondo oscuro (Overlay) */
+.crop-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. La caja blanca del modal */
+.crop-modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.crop-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.crop-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+/* 3. El ǭrea de la foto (Fondo gris para que resalte) */
+/* El contenedor padre debe cortar lo que sobresalga */
+.crop-area {
+  background-color: #f1f5f9 !important;
+  border-radius: 8px;
+  overflow: hidden; /* CRUCIAL: Corta la imagen que se sale */
+  height: 300px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+/* 4. Estilos forzados para Croppie (para que no se descontrole) */
+/* Forzar a Croppie a que ocupe exactamente el tamaño del contenedor */
+.cr-boundary {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px;
+  background-color: #f1f5f9 !important;
+}
+
+/* El círculo de recorte */
+.cr-viewport {
+  border: 3px solid white !important; /* Borde blanco más grueso */
+  /* Esto es lo que oscurece el fondo fuera del círculo: */
+  box-shadow: 0 0 0 9999em rgba(0, 0, 0, 0.6) !important;
+}
+
+.cr-viewport.cr-vp-circle {
+  border-radius: 50% !important;
+}
+
+.cr-viewport.cr-vp-square {
+  border-radius: 8px !important;
+}
+
+/* 5. El slider de zoom */
+.cr-slider-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: 70% !important; /* Un poco más corta */
+  margin: 0 !important; /* Mantiene el slider visible dentro del crop-area */
+  z-index: 2;
+}
+
+.cr-slider {
+  display: block;
+  width: 100% !important;
+  padding: 0 !important;
+  background-color: #cbd5e1 !important; /* Gris un poco más oscuro */
+  height: 6px !important;
+  border-radius: 6px !important;
+  outline: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cr-slider::-webkit-slider-runnable-track {
+  height: 6px !important;
+  background: #cbd5e1 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+
+.cr-slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-color: #2b5c6b !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  margin-top: -7px; /* Centra la bolita en la línea */
+}
+
+.cr-slider::-moz-range-track {
+  height: 6px !important;
+  background: #cbd5e1 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+
+.cr-slider::-moz-range-thumb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  background-color: #2b5c6b !important;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* 6. Botones de acciÃ³n */
+.crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-crop-cancel {
+  padding: 10px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  cursor: pointer;
+}
+
+.btn-crop-save {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2b5c6b;
+  color: white;
+  cursor: pointer;
 }
 
 .modal-panel-viewer {
   max-width: 620px;
 }
 
-.crop-stage {
-  position: relative;
-  width: min(300px, 100%);
-  height: min(300px, 100vw - 120px);
-  margin: 0 auto 14px;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--overlay);
-  touch-action: none;
-  cursor: grab;
-}
-
-.crop-stage:active {
-  cursor: grabbing;
-}
-
-.crop-stage img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: block;
-  max-width: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  transform-origin: center center;
-}
-
-.crop-frame {
-  position: absolute;
-  inset: 0;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: 0 0 0 9999px var(--overlay);
-}
-
-.crop-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.crop-controls input[type="range"] {
-  flex: 1;
-}
-
-.crop-actions {
+.pp-viewer-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -1053,7 +1159,7 @@ body:has(.modal:not([hidden])) {
 
 /* ---------------------- floating notice card --------------------------- */
 /* Success/warning card shown after important actions (e.g. cancelling a
-   booking). Sits at the top-right — outside the sidebar — and closes on
+   booking). Sits at the top-right â€” outside the sidebar â€” and closes on
    any tap elsewhere, Escape or the X. */
 .notice {
   position: fixed;
@@ -2949,7 +3055,7 @@ a.bell-item {
   font-size: 0.75rem;
 }
 
-/* definitive actions (reject) — red so they are never hit by accident */
+/* definitive actions (reject) â€” red so they are never hit by accident */
 .btn-danger {
   color: #e5484d;
   border-color: rgba(229, 72, 77, 0.45);
@@ -3661,7 +3767,7 @@ body {
 
 .language-switcher > span:first-child { color: var(--accent); font-size: .9rem; }
 .language-switcher select { appearance: none; border: 0; outline: 0; background: transparent; color: var(--text); cursor: pointer; font: inherit; font-weight: 800; letter-spacing: .06em; padding: 2px 13px 2px 0; }
-.language-switcher::after { content: "⌄"; position: absolute; right: 8px; pointer-events: none; color: var(--muted); font-size: .72rem; }
+.language-switcher::after { content: "âŒ„"; position: absolute; right: 8px; pointer-events: none; color: var(--muted); font-size: .72rem; }
 
 @media (max-width: 760px) {
   .language-switcher { top: 10px; right: 10px; }
@@ -3877,7 +3983,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* Área de mensajes con scroll */
+/* Ãrea de mensajes con scroll */
 .chat-messages {
   flex: 1;
   overflow-y: auto;
@@ -3887,7 +3993,7 @@ body {
   gap: 12px;
 }
 
-/* Fila de mensaje (alineación) */
+/* Fila de mensaje (alineaciÃ³n) */
 .message-row {
   display: flex;
   align-items: flex-end;
@@ -3936,7 +4042,7 @@ body {
   border-bottom-left-radius: 2px;
 }
 
-/* Estilo burbuja Fotógrafo (Azul oscuro de la marca) */
+/* Estilo burbuja FotÃ³grafo (Azul oscuro de la marca) */
 .photographer .message-bubble {
   background-color: #2b5c6b;
   color: #ffffff;
@@ -3969,7 +4075,7 @@ body {
   color: #a0c4d1;
 }
 
-/* Área de Input */
+/* Ãrea de Input */
 .chat-input-area {
   display: flex;
   padding: 12px;
@@ -4101,14 +4207,14 @@ body {
 }
 
 .modal-list li::before {
-  content: "•";
+  content: "â€¢";
   color: #2b5c6b; /* Color de tu marca */
   font-weight: bold;
   position: absolute;
   left: 0;
 }
 
-/* Asegurar que el botón principal se vea bien */
+/* Asegurar que el botÃ³n principal se vea bien */
 .btn-primary {
   background-color: #2b5c6b;
   color: white;
@@ -4128,7 +4234,7 @@ body {
   background-color: #1f4350;
 }
 
-/* Contenedor principal del acordeón */
+/* Contenedor principal del acordeÃ³n */
 .booking-accordion {
   border-bottom: 1px solid #e2e8f0;
   padding-bottom: 12px;
@@ -4191,12 +4297,12 @@ body {
   justify-content: center;
 }
 
-/* Rotación de la flecha cuando está abierto */
+/* RotaciÃ³n de la flecha cuando estÃ¡ abierto */
 .booking-accordion.open .accordion-icon {
   transform: rotate(180deg);
 }
 
-/* Contenido desplegable (Animación de altura) */
+/* Contenido desplegable (AnimaciÃ³n de altura) */
 .accordion-content {
   max-height: 0;
   overflow: hidden;
@@ -5440,3 +5546,9 @@ html[data-theme="dark"] .contact-form textarea {
   font-size: 0.8rem;
   line-height: 1.4;
 }
+
+/* Croppie vendor CSS is loaded immediately before this stylesheet. */
+
+
+
+

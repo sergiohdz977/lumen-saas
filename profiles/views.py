@@ -25,8 +25,8 @@ from .serializers import (
     PortfolioPhotoSerializer,
 )
 
-MAX_AVATAR_BYTES = 2 * 1024 * 1024
-MAX_COVER_BYTES = 4 * 1024 * 1024
+MAX_AVATAR_BYTES = 5 * 1024 * 1024
+MAX_COVER_BYTES = 5 * 1024 * 1024
 MAX_PORTFOLIO_BYTES = 8 * 1024 * 1024
 
 
@@ -206,7 +206,7 @@ class ProfilePictureView(APIView):
             )
         if image.size > MAX_AVATAR_BYTES:
             raise ValidationError(
-                {"profile_picture": "Image must be 2 MB or smaller"}
+                {"profile_picture": "Image must be 5 MB or smaller"}
             )
         url = store_image(image, folder="lumen/avatars")
         profile.profile_picture = url
@@ -318,7 +318,7 @@ class ProfileCoverView(APIView):
         if not (image.content_type or "").startswith("image/"):
             raise ValidationError({"cover_image": "Only images are allowed"})
         if image.size > MAX_COVER_BYTES:
-            raise ValidationError({"cover_image": "Image must be 4 MB or smaller"})
+            raise ValidationError({"cover_image": "Image must be 5 MB or smaller"})
         url = store_image(image, folder="lumen/covers")
         profile.cover_image = url
         profile.save(update_fields=["cover_image"])
